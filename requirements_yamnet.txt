@@ -1,1 +1,8 @@
-
+fastapi
+uvicorn[standard]
+python-multipart
+numpy
+scipy
+tensorflow
+tensorflow-hub
+tf-keras
