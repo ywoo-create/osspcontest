@@ -1,0 +1,104 @@
+{
+  "rules": [
+    {
+      "labels": [
+        "Vehicle horn, car horn, honking",
+        "Car horn",
+        "Toot"
+      ],
+      "situation": "vehicle_approaching",
+      "display_name": "차량 경적",
+      "base_danger": 75,
+      "action": "주변 차량을 확인하세요.",
+      "category": "traffic"
+    },
+    {
+      "labels": [
+        "Air horn, truck horn"
+      ],
+      "situation": "vehicle_approaching",
+      "display_name": "대형 차량 경적",
+      "base_danger": 80,
+      "action": "주변 차량을 확인하고 안전한 곳으로 이동하세요.",
+      "category": "traffic"
+    },
+    {
+      "labels": [
+        "Car alarm"
+      ],
+      "situation": "vehicle_alarm",
+      "display_name": "자동차 경보음",
+      "base_danger": 65,
+      "action": "주변 차량과 상황을 확인하세요.",
+      "category": "traffic"
+    },
+    {
+      "labels": [
+        "Emergency vehicle",
+        "Police car (siren)",
+        "Ambulance (siren)",
+        "Fire engine, fire truck (siren)",
+        "Siren"
+      ],
+      "situation": "emergency_vehicle",
+      "display_name": "긴급 차량 사이렌",
+      "base_danger": 85,
+      "action": "주변을 확인하고 안전한 곳으로 이동하세요.",
+      "category": "emergency"
+    },
+    {
+      "labels": [
+        "Smoke detector, smoke alarm",
+        "Fire alarm"
+      ],
+      "situation": "fire_alarm",
+      "display_name": "화재 경보",
+      "base_danger": 95,
+      "action": "즉시 주변을 확인하고 안전한 곳으로 대피하세요.",
+      "category": "fire"
+    },
+    {
+      "labels": [
+        "Glass",
+        "Shatter",
+        "Breaking"
+      ],
+      "situation": "glass_breaking",
+      "display_name": "유리 파손",
+      "base_danger": 80,
+      "action": "주변을 확인하고 깨진 유리에 접근하지 마세요.",
+      "category": "accident"
+    },
+    {
+      "labels": [
+        "Doorbell",
+        "Ding-dong"
+      ],
+      "situation": "visitor",
+      "display_name": "방문자",
+      "base_danger": 10,
+      "action": "방문자가 있는지 확인하세요.",
+      "category": "daily"
+    },
+    {
+      "labels": [
+        "Baby cry, infant cry"
+      ],
+      "situation": "baby_cry",
+      "display_name": "아기 울음",
+      "base_danger": 30,
+      "action": "주변에 아기가 있는지 확인하세요.",
+      "category": "daily"
+    },
+    {
+      "labels": [
+        "Explosion"
+      ],
+      "situation": "explosion",
+      "display_name": "폭발음",
+      "base_danger": 100,
+      "action": "즉시 주변 상황을 확인하고 안전한 곳으로 대피하세요.",
+      "category": "emergency"
+    }
+  ]
+}
