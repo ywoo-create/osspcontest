@@ -1,1 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>YAMNet 실시간 소리 분류</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
 
+    .container {
+      width: 420px;
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .status {
+      margin: 20px 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .detected {
+      font-size: 30px;
+      font-weight: bold;
+      margin: 24px 0;
+    }
+
+    .confidence {
+      font-size: 20px;
+      margin: 12px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 16px;
+      background: #2563eb;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .top-list {
+      text-align: left;
+      margin-top: 24px;
+      font-size: 14px;
+      background: #f9fafb;
+      padding: 16px;
+      border-radius: 16px;
+    }
+
+    .error {
+      color: red;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>실시간 소리 인식</h1>
+
+    <div id="status" class="status">
+      시작 버튼을 누르면 3초 동안 소리를 듣습니다.
+    </div>
+
+    <div id="detected" class="detected">
+      -
+    </div>
+
+    <div id="confidence" class="confidence">
+      신뢰도: -
+    </div>
+
+    <button id="startButton">소리 감지 시작</button>
+
+    <div id="topList" class="top-list">
+      <strong>YAMNet Top 5 결과</strong>
+      <div id="topResults">아직 분석 결과가 없습니다.</div>
+    </div>
+
+    <div id="error" class="error"></div>
+  </div>
+
+  <script>
+    const startButton = document.getElementById("startButton");
+    const statusDiv = document.getElementById("status");
+    const detectedDiv = document.getElementById("detected");
+    const confidenceDiv = document.getElementById("confidence");
+    const topResultsDiv = document.getElementById("topResults");
+    const errorDiv = document.getElementById("error");
+
+    let audioContext;
+    let mediaStream;
+    let sourceNode;
+    let processorNode;
+    let audioChunks = [];
+
+    function mergeFloat32Arrays(chunks) {
+      let totalLength = 0;
+
+      chunks.forEach(chunk => {
+        totalLength += chunk.length;
+      });
+
+      const result = new Float32Array(totalLength);
+      let offset = 0;
+
+      chunks.forEach(chunk => {
+        result.set(chunk, offset);
+        offset += chunk.length;
+      });
+
+      return result;
+    }
+
+    async function startRecording() {
+      try {
+        errorDiv.textContent = "";
+        startButton.disabled = true;
+        detectedDiv.textContent = "-";
+        confidenceDiv.textContent = "신뢰도: -";
+        topResultsDiv.innerHTML = "분석 대기 중...";
+
+        statusDiv.textContent = "마이크 권한을 요청하는 중입니다.";
+
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          audio: true
+        });
+
+        audioContext = new AudioContext();
+        const sampleRate = audioContext.sampleRate;
+
+        sourceNode = audioContext.createMediaStreamSource(mediaStream);
+
+        // 간단 구현용: 4096 단위로 오디오 샘플 수집
+        processorNode = audioContext.createScriptProcessor(4096, 1, 1);
+
+        audioChunks = [];
+
+        processorNode.onaudioprocess = function(event) {
+          const inputData = event.inputBuffer.getChannelData(0);
+          audioChunks.push(new Float32Array(inputData));
+        };
+
+        sourceNode.connect(processorNode);
+        processorNode.connect(audioContext.destination);
+
+        statusDiv.textContent = "소리를 듣고 있습니다... 3초";
+
+        setTimeout(async () => {
+          statusDiv.textContent = "분석 중입니다...";
+
+          processorNode.disconnect();
+          sourceNode.disconnect();
+
+          mediaStream.getTracks().forEach(track => track.stop());
+
+          const mergedAudio = mergeFloat32Arrays(audioChunks);
+
+          await audioContext.close();
+
+          await sendAudioToServer(mergedAudio, sampleRate);
+
+          startButton.disabled = false;
+        }, 3000);
+
+      } catch (error) {
+        errorDiv.textContent = "오류 발생: " + error.message;
+        statusDiv.textContent = "오류가 발생했습니다.";
+        startButton.disabled = false;
+      }
+    }
+
+    async function sendAudioToServer(audioData, sampleRate) {
+      const blob = new Blob([audioData.buffer], {
+        type: "application/octet-stream"
+      });
+
+      const formData = new FormData();
+      formData.append("file", blob, "recorded_audio.f32");
+      formData.append("sample_rate", sampleRate);
+
+      const response = await fetch("/predict", {
+        method: "POST",
+        body: formData
+      });
+
+      const result = await response.json();
+
+      if (result.error) {
+        errorDiv.textContent = result.error;
+        statusDiv.textContent = "분석 실패";
+        return;
+      }
+
+      statusDiv.textContent = "분석 완료";
+      detectedDiv.textContent = result.detectedSound;
+      confidenceDiv.textContent = "신뢰도: " + result.confidence + "%";
+
+      let topHtml = "";
+      result.top5.forEach((item, index) => {
+        topHtml += `
+          <div>
+            ${index + 1}. ${item.label} - ${item.confidence}%
+          </div>
+        `;
+      });
+
+      topResultsDiv.innerHTML = topHtml;
+    }
+
+    startButton.addEventListener("click", startRecording);
+  </script>
+</body>
+</html>
