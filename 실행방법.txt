@@ -1,0 +1,18 @@
+가장 빠른 실행 방법
+
+1. Anaconda Prompt를 엽니다.
+2. 압축을 푼 폴더로 이동할 필요도 없습니다.
+3. 탐색기에서 START.cmd를 더블클릭하거나,
+   Anaconda Prompt에서 START.cmd를 실행합니다.
+
+이 버전은:
+- 새 Conda 환경을 만들지 않습니다.
+- conda activate를 사용하지 않습니다.
+- tensorflow_hub를 사용하지 않습니다.
+- pkg_resources/setuptools 문제를 사용하지 않습니다.
+- 현재 Python에 없는 패키지만 설치합니다.
+- YAMNet 모델은 첫 실행에만 다운로드하고 model/yamnet에 저장합니다.
+- 다음 실행부터는 저장된 모델을 바로 사용합니다.
+
+웹 주소:
+http://127.0.0.1:8000

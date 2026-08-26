@@ -1,0 +1,218 @@
+{
+  "rules": [
+    {
+      "situation": "vehicle_horn",
+      "display_name": "차량 경적",
+      "primary_labels": [
+        "Vehicle horn, car horn, honking",
+        "Air horn, truck horn",
+        "Toot"
+      ],
+      "support_labels": [
+        "Car passing by",
+        "Motor vehicle (road)",
+        "Car"
+      ],
+      "threshold": 0.2,
+      "weak_threshold": 0.12,
+      "support_trigger_threshold": 1.1,
+      "base_danger": 82,
+      "hold_seconds": 3.0,
+      "action": "차량이 가까이 있을 수 있습니다. 즉시 주변 차량과 차도 방향을 확인하세요."
+    },
+    {
+      "situation": "reversing_vehicle",
+      "display_name": "차량 후진 경고음",
+      "primary_labels": [
+        "Reversing beeps"
+      ],
+      "support_labels": [
+        "Truck",
+        "Motor vehicle (road)",
+        "Vehicle"
+      ],
+      "threshold": 0.22,
+      "weak_threshold": 0.14,
+      "support_trigger_threshold": 1.1,
+      "base_danger": 78,
+      "hold_seconds": 3.0,
+      "action": "후진 중인 차량이 있을 수 있습니다. 차량과 거리를 두고 주변을 확인하세요."
+    },
+    {
+      "situation": "car_alarm",
+      "display_name": "자동차 경보음",
+      "primary_labels": [
+        "Car alarm"
+      ],
+      "support_labels": [
+        "Alarm",
+        "Car",
+        "Vehicle"
+      ],
+      "threshold": 0.24,
+      "weak_threshold": 0.14,
+      "support_trigger_threshold": 1.1,
+      "base_danger": 65,
+      "hold_seconds": 3.0,
+      "action": "주변 차량과 이상 상황이 있는지 확인하세요."
+    },
+    {
+      "situation": "emergency_siren",
+      "display_name": "긴급/재난 사이렌",
+      "primary_labels": [
+        "Siren",
+        "Civil defense siren",
+        "Emergency vehicle",
+        "Police car (siren)",
+        "Ambulance (siren)",
+        "Fire engine, fire truck (siren)"
+      ],
+      "support_labels": [
+        "Alarm",
+        "Vehicle"
+      ],
+      "threshold": 0.18,
+      "weak_threshold": 0.1,
+      "support_trigger_threshold": 1.1,
+      "base_danger": 95,
+      "hold_seconds": 4.0,
+      "action": "긴급 상황일 수 있습니다. 즉시 주변 상황과 대피 안내를 확인하세요."
+    },
+    {
+      "situation": "fire_alarm",
+      "display_name": "화재 경보",
+      "primary_labels": [
+        "Fire alarm",
+        "Smoke detector, smoke alarm"
+      ],
+      "support_labels": [
+        "Alarm",
+        "Buzzer",
+        "Siren"
+      ],
+      "threshold": 0.18,
+      "weak_threshold": 0.1,
+      "support_trigger_threshold": 1.1,
+      "base_danger": 100,
+      "hold_seconds": 5.0,
+      "action": "화재 가능성이 있습니다. 즉시 주변을 확인하고 필요하면 안전한 곳으로 대피하세요."
+    },
+    {
+      "situation": "doorbell",
+      "display_name": "초인종 / 방문자",
+      "primary_labels": [
+        "Doorbell",
+        "Ding-dong"
+      ],
+      "support_labels": [
+        "Ding",
+        "Chime",
+        "Bell"
+      ],
+      "threshold": 0.24,
+      "weak_threshold": 0.14,
+      "support_trigger_threshold": 0.65,
+      "base_danger": 12,
+      "hold_seconds": 2.5,
+      "action": "현관이나 방문자가 있는지 확인하세요."
+    },
+    {
+      "situation": "baby_cry",
+      "display_name": "아기 울음",
+      "primary_labels": [
+        "Baby cry, infant cry"
+      ],
+      "support_labels": [
+        "Crying, sobbing",
+        "Wail, moan",
+        "Whimper"
+      ],
+      "threshold": 0.2,
+      "weak_threshold": 0.1,
+      "support_trigger_threshold": 0.55,
+      "base_danger": 48,
+      "hold_seconds": 3.0,
+      "action": "아기가 울고 있을 수 있습니다. 주변 아기의 상태를 확인하세요."
+    },
+    {
+      "situation": "microwave",
+      "display_name": "전자레인지 감지",
+      "primary_labels": [
+        "Microwave oven"
+      ],
+      "support_labels": [
+        "Beep, bleep",
+        "Ping",
+        "Ding",
+        "Buzzer"
+      ],
+      "threshold": 0.18,
+      "weak_threshold": 0.1,
+      "support_trigger_threshold": 1.1,
+      "base_danger": 18,
+      "hold_seconds": 2.5,
+      "action": "전자레인지가 작동 중이거나 알림을 낸 것일 수 있습니다. 기기를 확인하세요."
+    },
+    {
+      "situation": "device_notification",
+      "display_name": "전자기기 알림음",
+      "primary_labels": [
+        "Beep, bleep",
+        "Ping",
+        "Ding",
+        "Buzzer",
+        "Alarm clock",
+        "Ringtone",
+        "Telephone bell ringing"
+      ],
+      "support_labels": [
+        "Alarm",
+        "Chime"
+      ],
+      "threshold": 0.24,
+      "weak_threshold": 0.14,
+      "support_trigger_threshold": 0.6,
+      "base_danger": 22,
+      "hold_seconds": 2.0,
+      "action": "전자레인지, 타이머, 휴대전화 등 주변 기기의 알림을 확인하세요."
+    },
+    {
+      "situation": "glass_breaking",
+      "display_name": "유리 파손",
+      "primary_labels": [
+        "Shatter",
+        "Breaking",
+        "Glass",
+        "Smash, crash"
+      ],
+      "support_labels": [
+        "Crack",
+        "Bang"
+      ],
+      "threshold": 0.22,
+      "weak_threshold": 0.12,
+      "support_trigger_threshold": 0.65,
+      "base_danger": 88,
+      "hold_seconds": 4.0,
+      "action": "유리가 깨졌을 수 있습니다. 파손 지점에 접근하지 말고 주변 사고를 확인하세요."
+    },
+    {
+      "situation": "explosion",
+      "display_name": "폭발 / 큰 충격음",
+      "primary_labels": [
+        "Explosion",
+        "Boom"
+      ],
+      "support_labels": [
+        "Bang",
+        "Burst, pop"
+      ],
+      "threshold": 0.2,
+      "weak_threshold": 0.12,
+      "support_trigger_threshold": 0.62,
+      "base_danger": 100,
+      "hold_seconds": 5.0,
+      "action": "폭발 또는 큰 충격 가능성이 있습니다. 위험 지점에서 멀리 이동하고 주변을 확인하세요."
+    }
+  ]
+}

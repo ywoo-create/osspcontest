@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoundAlert - 실시간 소리 알림</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main id="app" class="theme-green">
+    <header>
+      <div>
+        <h1>SoundAlert</h1>
+        <p>청각장애인을 위한 실시간 주변 소리 알림</p>
+      </div>
+      <div id="liveBadge" class="badge off">OFF</div>
+    </header>
+
+    <section id="alertCard" class="alert-card">
+      <div class="alert-head">
+        <span id="dangerText" class="danger-pill">안전</span>
+        <span id="statusText">YAMNet 준비 완료</span>
+      </div>
+
+      <div id="detectedName" class="detected-name">실시간 감지를 시작해주세요.</div>
+
+      <div class="metrics">
+        <div>
+          <span>YAMNet 예측</span>
+          <strong id="yamnetLabel">-</strong>
+        </div>
+        <div>
+          <span>예측 점수</span>
+          <strong id="confidence">-</strong>
+        </div>
+        <div>
+          <span>위험도</span>
+          <strong id="dangerScore">-</strong>
+        </div>
+      </div>
+
+      <div id="actionBox" class="action-box">
+        <span>추천 행동</span>
+        <strong id="actionText">감지를 시작하면 상황별 안내가 표시됩니다.</strong>
+      </div>
+
+      <div id="repeatText" class="repeat"></div>
+    </section>
+
+    <section class="controls">
+      <label>
+        감지 민감도
+        <select id="sensitivity">
+          <option value="0.75">매우 높음 - 놓침 최소화</option>
+          <option value="0.85" selected>높음 - 권장</option>
+          <option value="1.00">보통</option>
+          <option value="1.15">낮음 - 오탐 감소</option>
+        </select>
+      </label>
+
+      <button id="startBtn">🎤 실시간 소리 감지 시작</button>
+      <p id="connectionText">버튼을 누르면 마이크 권한을 요청합니다.</p>
+      <div id="errorBox" class="error hidden"></div>
+    </section>
+
+    <section class="debug-card">
+      <h2>YAMNet 대상 클래스 Top 5</h2>
+      <p class="hint">
+        이 표에 경적/사이렌 등이 뜨는데 위 경고가 안 뜬다면
+        민감도를 높여 테스트할 수 있습니다.
+      </p>
+      <div id="top5" class="top5">
+        <div class="empty">아직 분석 결과가 없습니다.</div>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <strong>반응 속도 개선 버전</strong>
+      <p>
+        약 1초의 최근 오디오를 0.20초 간격으로 반복 분석하며,
+        위험음은 threshold를 넘는 첫 분석 결과에서 바로 화면에 표시합니다.
+        마이크의 음성통화용 소음 억제 기능은 꺼서 경적·벨·알람 특징을 보존합니다.
+      </p>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
